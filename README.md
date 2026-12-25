@@ -41,7 +41,7 @@ Using several processor cores needs the two headers listed in `vite.config.js`. 
 |---|---|
 | `src/split/` | Splits the song with the SCNet model, a stretch at a time, in the background. `net.js` describes the network; `gpu.js` and `cpu.js` both run it; `separator.js` picks between them |
 | `engine/` | The processor's maths, in Rust. `sh engine/build.sh` rebuilds the two `.wasm` files in `src/split/` |
-| `tools/pack-model.mjs` | Turns the published model (`scnet.int8.onnx` from the link below, saved in `tools/`) into `public/model/scnet/scnet.bin` |
+| `tools/pack-model.mjs` | Turns the published model (`tools/scnet.int8.onnx`) into `public/model/scnet/scnet.bin` |
 | `src/transcribe.js`, `src/extract.js` | Find notes with the Basic Pitch model, then remove chopped-up and ghost notes |
 | `src/drums.js`, `src/bass.js`, `src/tempo.js` | Find drum hits, the bass line, and the BPM |
 | `src/parts.js` | Keeps each part's audio, notes and settings together |
