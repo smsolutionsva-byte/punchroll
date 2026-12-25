@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Punchroll: turn audio into MIDI</title>
+  <meta name="description" content="Drop in a song, swap its instruments, and save it as MIDI or WAV.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23a3d9ee'/><g fill='%23221c58'><rect x='5' y='7' width='13' height='5' rx='2.5'/><rect x='12' y='14' width='15' height='5' rx='2.5'/><rect x='5' y='21' width='9' height='5' rx='2.5'/></g></svg>">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Punchroll</h1>
+    <p id="song"></p>
+    <label class="button" for="file">Choose a song</label>
+    <input id="file" class="offscreen" type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg">
+  </header>
+
+  <main>
+    <canvas id="roll" aria-hidden="true"></canvas>
+
+    <div id="overview" hidden>
+      <canvas id="map" aria-hidden="true"></canvas>
+      <input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Position in song">
+    </div>
+
+    <p id="status" role="status"></p>
+
+    <section id="intro">
+      <p>Drop a song on the paper. Punchroll finds its notes, lets you swap in any of <span id="count"></span> instruments, and saves the result as MIDI or WAV. Your audio stays on this computer.</p>
+      <div class="buttons">
+        <button id="example-phonk" type="button">Try a phonk beat</button>
+        <button id="example-bach" type="button" class="quiet">Try some Bach</button>
+      </div>
+    </section>
+
+    <section id="choose" hidden>
+      <h2>What’s in this song?</h2>
+      <div class="choices">
+        <button id="choose-full" type="button">
+          <strong>A full mix</strong>
+          <span>Splits it into drums, bass, melody and vocals, each with its own instrument. For phonk, mashups and anything with a beat. Slower, but you can listen as it goes.</span>
+        </button>
+        <button id="choose-single" type="button" class="quiet">
+          <strong>One instrument</strong>
+          <span>Reads everything as a single part. For solo piano, guitar, or humming into your phone. Takes seconds.</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="controls" hidden>
+      <div id="transport">
+        <button id="play" type="button" aria-label="Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15a1 1 0 0 0 1.500.860l12.500-7.500a1 1 0 0 0 0-1.720L8.500 3.640A1 1 0 0 0 7 4.500z"/><path class="i-pause" d="M6 4h4.500v16H6zM13.500 4H18v16h-4.500z"/></svg>
+        </button>
+        <span id="time"></span>
+        <button id="compare" type="button" class="quiet" aria-pressed="false">Hear the original</button>
+        <div id="save" class="buttons">
+          <button id="save-midi" type="button">Save MIDI</button>
+          <button id="save-wav" type="button">Save WAV</button>
+        </div>
+      </div>
+
+      <section id="styles">
+        <h2>Style</h2>
+        <div id="style-list" class="buttons"></div>
+      </section>
+
+      <section id="mixer">
+        <h2>Parts</h2>
+        <div id="parts"></div>
+        <h2 id="clean-title"></h2>
+        <div class="sliders">
+          <div>
+            <label for="sensitivity">Sensitivity <output id="sensitivity-out"></output></label>
+            <input id="sensitivity" type="range" min="0" max="100" value="50">
+          </div>
+          <div id="shortest-row">
+            <label for="shortest">Shortest note <output id="shortest-out"></output></label>
+            <input id="shortest" type="range" min="30" max="400" step="10" value="120">
+          </div>
+        </div>
+        <p class="hint">Lower the sensitivity if you hear extra notes. Raise it if some are missing.</p>
+      </section>
+
+      <section id="picker">
+        <h2 id="picker-title"></h2>
+        <fieldset id="families"><legend class="offscreen">Family</legend></fieldset>
+        <fieldset id="instruments"><legend class="offscreen">Instrument</legend></fieldset>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
